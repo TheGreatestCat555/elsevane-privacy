@@ -56,6 +56,7 @@
       <nav aria-label="Language navigation">
         <a href="#english">English</a>
         <a href="#russian">Русский</a>
+        <a href="./account-deletion.html">Delete app account / Удаление</a>
       </nav>
       <div class="meta">
         <div><span>Effective date</span><strong>October 20, 2026</strong></div>
@@ -63,6 +64,24 @@
         <div><span>Android package</span><strong>com.Elsevane.stopthisplanet</strong></div>
       </div>
     </header>
+
+
+    <section id="online-management" lang="en">
+      <h2>Online account management — November 11, 2026</h2>
+      <p>The sections below describe the older offline closed-test Android app. This additional section applies to the separate <a href="./account-deletion.html">account deletion page</a> and the pre-release account service. Paid public release has not started.</p>
+      <p>The deletion page asks for an explicit confirmation and the same Google account linked to Stop This Planet. It never receives your Google password. After you choose to continue, Google's sign-in component loads and Google processes sign-in under its <a href="https://policies.google.com/privacy">Privacy Policy</a>. A signed Google identity token is sent over HTTPS to ELSEVANE's existing Hetzner server in Helsinki, Finland. The server verifies the token and uses a keyed technical account identifier; it does not store Google profile names or email addresses from that token. The token and the page's temporary access token stay in memory, not browser storage.</p>
+      <p>The server stores the deletion request identifier, account link and processing times. A temporary status receipt expires seven days after completion. Standard network connections expose an IP address to the receiving infrastructure; short-lived abuse controls use a hashed network identifier. GitHub hosts this page and may process hosting logs. No advertising, analytics, One Tap or automatic sign-in is added.</p>
+      <p>When a verified request is accepted, app access and shared map visibility stop. Automatic erasure is currently disabled: payment reconciliation and backup handling must be completed before erasure. Acceptance is not confirmation that all copies have been deleted. Encrypted backups remain separately protected; automated expiry and deletion replay after recovery are not yet enabled. Contact <a href="mailto:support.elsevane@gmail.com">support.elsevane@gmail.com</a> for processing status without reinstalling the app.</p>
+      <p>Completed erasure removes the app's Google identity link, sessions, personal mark, ticket artwork and shared location. It does not delete your Google account, initiate a refund or retract exports sent elsewhere. A restricted purchase hash and technical financial-state record may remain to prevent duplicate issuance and resolve payment or fraud issues; it does not contain the Google identity, personal mark, location or original receipt contents. No automatic retention deadline for that restricted record has yet been configured. This limitation must be resolved before public paid release.</p>
+    </section>
+    <section lang="ru">
+      <h2>Управление аккаунтом через сайт — 11 ноября 2026</h2>
+      <p>Разделы ниже описывают прежнюю закрытую офлайн-версию Android. Этот дополнительный раздел относится к отдельной <a href="./account-deletion.html">странице удаления аккаунта</a> и сервису до публичного выпуска. Публичные продажи ещё не начались.</p>
+      <p>Страница требует явного подтверждения и того же Google-аккаунта, который связан со Stop This Planet. Пароль Google страница не получает. Только после вашего действия загружается компонент входа Google; Google обрабатывает вход согласно своей <a href="https://policies.google.com/privacy?hl=ru">политике</a>. Подписанное подтверждение Google передаётся по HTTPS на существующий сервер ELSEVANE в Hetzner, Хельсинки, Финляндия. Сервер проверяет подтверждение и использует технический идентификатор аккаунта с ключевым хешированием; имя и почта из подтверждения не сохраняются. Подтверждение Google и временный токен страницы находятся в памяти, а не в хранилище браузера.</p>
+      <p>Сервер сохраняет идентификатор запроса, связь с аккаунтом и время обработки. Временная квитанция проверки статуса истекает через семь дней после завершения. При сетевом соединении принимающая инфраструктура видит IP-адрес; кратковременная защита от злоупотреблений использует хешированный сетевой идентификатор. GitHub размещает страницу и может обрабатывать журналы хостинга. Рекламы, аналитики, One Tap и автоматического входа нет.</p>
+      <p>После принятия подтверждённого запроса доступ к аккаунту и видимость на общей карте прекращаются. Автоматическое стирание пока выключено: до стирания необходимо завершить сверку платежей и обработку резервных копий. Принятие запроса не означает удаления всех копий. Зашифрованные резервные копии защищены отдельно; автоматическое истечение их срока и повторное применение удалений после восстановления пока не включены. Статус можно уточнить по адресу <a href="mailto:support.elsevane@gmail.com">support.elsevane@gmail.com</a> без переустановки приложения.</p>
+      <p>Завершённое удаление убирает связь с Google, сеансы, личную подпись, изображение билета и опубликованное место. Оно не удаляет Google-аккаунт, не оформляет возврат и не отзывает уже отправленные файлы. Ограниченная техническая запись с хешем покупки и финансовым статусом может сохраняться для предотвращения повторной выдачи, сверки платежей и разбора злоупотреблений; без Google-идентификатора, личной подписи, места и содержимого исходного чека. Автоматический срок хранения этой записи пока не настроен. Это ограничение необходимо закрыть до публичного платного выпуска.</p>
+    </section>
 
     <section id="english" lang="en">
       <div class="notice"><strong>Summary:</strong> The current version does not collect, sell, or transmit user data to Elsevane Studios or to an application server.</div>
