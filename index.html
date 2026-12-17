@@ -49,6 +49,7 @@
 </head>
 <body>
   <main>
+
     <header>
       <div class="eyebrow">Elsevane Studios · Stop This Planet</div>
       <h1>Privacy Policy</h1>
@@ -59,7 +60,7 @@
         <a href="#russian">Русский</a>
       </nav>
       <div class="meta">
-        <div><span>Effective date</span><strong>14 December 2026</strong></div>
+        <div><span>Effective date</span><strong>17 December 2026</strong></div>
         <div><span>Developer</span><strong>Elsevane Studios (ELSEVANE), individual developer, California, USA</strong></div>
         <div><span>Apps</span><strong>Android com.Elsevane.stopthisplanet · iOS 6837228763</strong></div>
         <div><span>Contact</span><strong><a href="mailto:support.elsevane@gmail.com">support.elsevane@gmail.com</a></strong></div>
@@ -67,7 +68,7 @@
     </header>
 
     <section id="english" lang="en">
-      <div class="notice"><strong>Summary:</strong> Stop This Planet sells one digital ticket: a numbered plate with an optional signature you write. To issue and restore it we need a sign-in and a store purchase record. We do not show ads or use data for advertising. This release does not request device-location access. Google sign-in processes authentication and technical data as explained below. We do not sell data.</div>
+      <div class="notice"><strong>Summary:</strong> Stop This Planet sells one digital ticket: a numbered plate with a mark you write. Updated app versions require at least one visible character for a new ticket; it need not be your real name. Existing tickets keep their original mark, including an empty one. To issue and restore it we need a sign-in and a store purchase record. We do not show ads or use data for advertising. Where the map feature is available, newer versions offer optional one-time purchase-area sharing, as described below. Older versions may not offer it. Google sign-in processes authentication and technical data as explained below. We do not sell data.</div>
 
       <h2>1. What stays on your device</h2>
       <p>Your ticket (number, signature, finish), your character, progress, language and display settings. Sign-in sessions and pending purchase receipts are kept in the system's protected storage (Android Keystore-backed storage, iOS Keychain). Tilt effects use the motion sensor on the device only; motion data is not sent anywhere. Shared images may remain in the app's temporary cache until the system clears it.</p>
@@ -82,19 +83,25 @@
         <li>purchase records: store order or transaction IDs, status (active, refunded, revoked) and an encrypted copy of the store receipt;</li>
         <li>your IP address, only in hashed form, for a rate-limit counter that expires within minutes. We do not keep request access logs.</li>
       </ul>
-      <p>Our registry uses a verified sign-in identifier and does not store the profile name or email contained in a Google or Apple sign-in proof. Your optional ticket mark is a separate text you enter and is stored with the ticket; it can contain a name if you choose. Apple authorization tokens are encrypted so that we can revoke Sign in with Apple when you delete the app account. This release does not request device-location permission.</p>
+      <p>Our registry uses a verified sign-in identifier and does not store the profile name or email contained in a Google or Apple sign-in proof. Your ticket mark is a separate text you enter and is stored with the ticket; it can contain a name if you choose. Apple authorization tokens are encrypted so that we can revoke Sign in with Apple when you delete the app account. Device coordinates are processed locally only when you choose purchase-area sharing; they are not sent to our server.</p>
+
+<h3>Optional purchase-area sharing</h3>
+<p>When buying a new ticket, you can choose to share an approximate purchase area. After your explicit choice, the app requests foreground approximate location once and resolves it on your device to a broad administrative region or country using offline Natural Earth boundaries. Raw coordinates are not uploaded, logged or stored by the app. There is no background tracking or live geocoding service. Before continuing, you see the exact region boundary and label proposed for publication. You can decline and buy the same ticket without sharing.</p>
+<p>If you confirm, we receive the area identifier, its source and the sample age, and store the purchase area and sharing choice with your account and ticket. Before payment, we compare its country with the country of the incoming network connection using an on-server DB-IP Country Lite database. We do not send your IP or coordinates to DB-IP. A VPN or an unavailable/mismatched country can prevent sharing; you can continue without it. This check is not proof of exact physical presence.</p>
+<p>A pending area capture expires after 20 minutes and is removed by server cleanup if it has not been finalized with a verified purchase. Only catalogue regions or countries covering at least 10,000 km² are eligible; this is an area threshold, not a radius or a guarantee of anonymity. The participant map shows area boundaries and ticket counts to active ticket holders who also share an area. It does not publish your current position, ticket mark or a live movement history. Participation can still reveal that a ticket was bought in that broad area, especially where there are few participants.</p>
+<p>The area records the purchase, not a home address. The sharing decision and area cannot be replaced after issuance, reinstallation or restoration. Existing tickets without an area do not acquire a new one. In Earth → Purchase area you can withdraw sharing: the area is removed and access to other participants’ areas ends, while your ticket remains. An offline or failed request is not completed withdrawal. Account deletion also removes the area. Encrypted backup copies expire under the retention window below. Before restored data is put into service, area publication is cleared so an old backup cannot republish a withdrawn area. The restored ticket remains usable without a published area.</p>
 
 <h3>Sign-in providers</h3>
-<p>Choosing Google sign-in opens Google's authentication flow. Its iOS SDK requests the basic profile and email scopes even when our app requests no additional scopes. We use only the sign-in proof; our registry does not keep the profile name or email. Google's documentation describes user identifiers and the use of an IP address to estimate a general area for fraud prevention. Its iOS SDK 10.1.0 privacy manifest also declares technical identifiers, usage and other data for functionality and analytics. They do not enable a participant map or GPS collection by this release. We do not request a phone-number scope or add a phone-number field.</p>
+<p>Choosing Google sign-in opens Google's authentication flow. Its iOS SDK requests the basic profile and email scopes even when our app requests no additional scopes. We use only the sign-in proof; our registry does not keep the profile name or email. Google's documentation describes user identifiers and the use of an IP address to estimate a general area for fraud prevention. Its iOS SDK 10.1.0 privacy manifest also declares technical identifiers, usage and other data for functionality and analytics. Google sign-in does not provide the purchase-area map; that feature uses a separate, optional device-location request. We do not request a phone-number scope or add a phone-number field.</p>
 <p>More information: <a href="https://developers.google.com/identity/sign-in/ios/app-privacy">Google sign-in data disclosure</a>, <a href="https://policies.google.com/privacy">Google Privacy Policy</a>, and <a href="https://www.apple.com/legal/privacy/data/en/sign-in-with-apple/">Sign in with Apple privacy</a>.</p>
       <h2>3. Payments</h2>
       <p>Payments are processed by Google Play or the App Store. We never receive your card or bank details. We receive a purchase record and verify it with the store (Google Play Developer API, App Store Server API). Google Play Integrity may be used to check that requests come from a genuine copy of the app.</p>
 
       <p>Internal TestFlight and store-testing versions may use a separate test registry. Test purchases do not reserve real passenger numbers. Deletion in that registry may be completed by an operator rather than the production hourly process; contact support if you are testing and need its status.</p>
 <h2>4. Why we use it</h2>
-      <p>To provide the ticket you bought, restore it on a new device and handle refunds (contract); to prevent fraud and abuse (legitimate interest); to keep financial records where law requires (legal obligation).</p>
+      <p>To provide the ticket you bought, restore it on a new device and handle refunds (contract); to provide the optional participant map with your consent; to prevent fraud and abuse (legitimate interest); to keep financial records where law requires (legal obligation).</p>
 
-      <h2>5. Sharing</h2>
+      <h2>5. Sharing</h2><p>If you explicitly confirm purchase-area sharing, eligible participants can see that broad area and its ticket count. Your ticket mark and account identifier are not included in the map response. Sharing with participants is separate from the service providers listed below.</p>
       <p>We share data only with Hetzner (hosting), Backblaze (backups encrypted before upload; we do not send it the decryption key), and with Google and Apple (sign-in, payment verification, integrity checks). Google Cloud also stores an encrypted list of random IDs of deleted accounts, so that a restored backup cannot bring them back. No advertisers or data brokers. We do not add an app-behaviour analytics service. Google sign-in includes its provider's own technical processing, described below. If you share your ticket image, you choose the receiving app; we do not receive it.</p>
 
       <h2>6. How long we keep data</h2><ul>
@@ -121,7 +128,7 @@
       <h2>11. Support email</h2>
       <p>If you email us, we receive your address and message. The mailbox uses Gmail; Google processes correspondence under its <a href="https://policies.google.com/privacy">Privacy Policy</a>. We keep correspondence as long as needed to resolve the request; you can ask us to delete it. Do not send passwords or private financial, health or identity documents.</p>
 
-      <h2>12. Third-party material</h2>
+      <h2>12. Third-party material</h2><p>Administrative boundaries: <a href="https://www.naturalearthdata.com/about/terms-of-use/">Natural Earth, public domain</a>. IP-country data: <a href="https://db-ip.com">DB-IP</a> Country Lite December 2026, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>; converted into a local country-only lookup index.</p>
       <p>Earth texture: NASA Earth Observatory, <a href="https://science.nasa.gov/earth/earth-observatory/blue-marble-next-generation/base-topography-bathymetry/">Blue Marble: Next Generation</a>, by Reto Stöckli, NASA Goddard Space Flight Center; resized and compressed for this app. No NASA affiliation or endorsement is implied.</p>
 
       <h2>13. Changes</h2>
@@ -132,8 +139,8 @@
 
     <section id="russian" lang="ru">
       <h1>Политика конфиденциальности</h1>
-      <div class="notice"><strong>Коротко:</strong> Stop This Planet продаёт один цифровой билет — пластину с номером и вашей подписью по желанию. Чтобы выдать и восстановить билет, нам нужны вход в аккаунт и запись о покупке в магазине. Мы не показываем рекламу и не используем данные для рекламы. Этот выпуск не запрашивает доступ к местоположению устройства. Google-вход обрабатывает данные авторизации и технические сведения, как описано ниже. Мы не продаём данные.</div>
-      <p>Разработчик: Elsevane Studios (ELSEVANE), частный разработчик, Калифорния, США. Связь: <a href="mailto:support.elsevane@gmail.com">support.elsevane@gmail.com</a>. Дата вступления в силу: 14 декабря 2026.</p>
+      <div class="notice"><strong>Коротко:</strong> Stop This Planet продаёт один цифровой билет — пластину с номером и вашей подписью. В обновлённых версиях для нового билета нужен хотя бы один видимый символ; настоящее имя не требуется. Старые билеты сохраняют исходную подпись, в том числе пустую. Чтобы выдать и восстановить билет, нам нужны вход в аккаунт и запись о покупке в магазине. Мы не показываем рекламу и не используем данные для рекламы. Там, где карта доступна, в новых версиях при покупке можно по желанию поделиться областью, как описано ниже. В старых версиях этой возможности может не быть. Google-вход обрабатывает данные авторизации и технические сведения, как описано ниже. Мы не продаём данные.</div>
+      <p>Разработчик: Elsevane Studios (ELSEVANE), частный разработчик, Калифорния, США. Связь: <a href="mailto:support.elsevane@gmail.com">support.elsevane@gmail.com</a>. Дата вступления в силу: 17 декабря 2026.</p>
 
       <h2>1. Что остаётся на устройстве</h2>
       <p>Билет (номер, подпись, отделка), персонаж, прогресс, язык и настройки экрана. Сеансы входа и незавершённые чеки хранятся в защищённом хранилище системы (Android Keystore, iOS Keychain). Эффекты наклона используют датчик движения только на устройстве; данные движения никуда не передаются. Изображения, которыми вы поделились, могут оставаться во временном кэше приложения, пока система его не очистит.</p>
@@ -148,19 +155,25 @@
         <li>записи о покупке: ID заказа или транзакции в магазине, статус (действует, возвращён, отозван) и зашифрованная копия чека;</li>
         <li>ваш IP-адрес — только в виде хеша, для счётчика защиты от злоупотреблений, который истекает через минуты. Журналы обращений мы не ведём.</li>
       </ul>
-      <p>Наш реестр использует проверенный идентификатор входа и не сохраняет имя или почту профиля из подтверждения Google- или Apple-входа. Необязательная подпись на билете — отдельный текст, который вы вводите сами; он хранится вместе с билетом и по вашему желанию может содержать имя. Токен авторизации Apple хранится зашифрованным, чтобы при удалении аккаунта приложения отозвать Sign in with Apple. Этот выпуск не запрашивает разрешение на определение местоположения устройства.</p>
+      <p>Наш реестр использует проверенный идентификатор входа и не сохраняет имя или почту профиля из подтверждения Google- или Apple-входа. Подпись на билете — отдельный текст, который вы вводите сами; он хранится вместе с билетом и по вашему желанию может содержать имя. Токен авторизации Apple хранится зашифрованным, чтобы при удалении аккаунта приложения отозвать Sign in with Apple. Координаты устройства обрабатываются только на устройстве, если вы выбираете публикацию области покупки; они не отправляются на наш сервер.</p>
+
+<h3>Добровольная публикация области покупки</h3>
+<p>При покупке нового билета можно по желанию поделиться примерной областью покупки. Только после вашего явного выбора приложение один раз запрашивает примерное местоположение на открытом экране и определяет на устройстве крупный административный регион или страну по офлайн-границам Natural Earth. Координаты не отправляются на сервер, не записываются в журнал и не сохраняются приложением. Фонового отслеживания и сетевого геокодирования нет. До продолжения вы видите границу и название области, предлагаемой к публикации. Можно отказаться и купить такой же билет без публикации.</p>
+<p>После подтверждения мы получаем идентификатор области, источник и возраст измерения и сохраняем область покупки и решение о публикации вместе с аккаунтом и билетом. Перед оплатой страна области сверяется со страной входящего сетевого подключения по базе DB-IP Country Lite на нашем сервере. IP-адрес и координаты не отправляются DB-IP. VPN, недоступная страна или несовпадение могут помешать публикации; тогда можно продолжить без неё. Эта проверка не доказывает точное физическое присутствие.</p>
+<p>Незавершённая запись области истекает через 20 минут и удаляется при очистке сервера, если её не связали с проверенной покупкой. Публикуются только регионы или страны каталога площадью не менее 10 000 км². Это порог площади, а не радиус и не гарантия анонимности. Карта показывает границы областей и число билетов владельцам действующих билетов, которые тоже поделились областью. Текущее местоположение, подпись билета и история перемещений не публикуются. Участие всё же может раскрыть факт покупки билета в этой крупной области, особенно если участников мало.</p>
+<p>Область относится к покупке, а не к домашнему адресу. Решение и область нельзя заменить после выдачи билета, переустановки или восстановления. Старому билету без области новая не присваивается. В разделе Земля → Область покупки можно отозвать публикацию: область удаляется, доступ к областям других участников прекращается, билет сохраняется. Неудачный запрос или запрос без связи не означает завершённого отзыва. При удалении аккаунта область также удаляется. Зашифрованные резервные копии истекают по сроку ниже. Перед вводом восстановленных данных в работу публикация областей сбрасывается, чтобы старая копия не вернула отозванную область. Восстановленный билет остаётся доступен без опубликованной области.</p>
 
 <h3>Сервисы входа</h3>
-<p>При выборе Google-входа открывается авторизация Google. Его библиотека для iOS запрашивает базовый профиль и почту даже без дополнительных разрешений со стороны приложения. Мы используем подтверждение входа; наш реестр не хранит имя и почту профиля. Документация Google описывает обработку идентификатора пользователя и использование IP для определения примерной области в целях защиты от мошенничества. Манифест приватности библиотеки iOS 10.1.0 также заявляет технические идентификаторы, данные использования и другие данные для работы сервиса и аналитики. Она не включает карту участников или сбор GPS этим выпуском. Мы не запрашиваем разрешение на номер телефона и не добавляем поле для него.</p>
+<p>При выборе Google-входа открывается авторизация Google. Его библиотека для iOS запрашивает базовый профиль и почту даже без дополнительных разрешений со стороны приложения. Мы используем подтверждение входа; наш реестр не хранит имя и почту профиля. Документация Google описывает обработку идентификатора пользователя и использование IP для определения примерной области в целях защиты от мошенничества. Манифест приватности библиотеки iOS 10.1.0 также заявляет технические идентификаторы, данные использования и другие данные для работы сервиса и аналитики. Google-вход не обеспечивает карту мест покупки: для неё используется отдельный добровольный запрос местоположения устройства. Мы не запрашиваем разрешение на номер телефона и не добавляем поле для него.</p>
 <p>Подробнее: <a href="https://developers.google.com/identity/sign-in/ios/app-privacy">сведения об обработке данных Google-входом</a>, <a href="https://policies.google.com/privacy">политика Google</a> и <a href="https://www.apple.com/legal/privacy/data/en/sign-in-with-apple/">приватность Sign in with Apple</a>.</p>
       <h2>3. Оплата</h2>
       <p>Оплату обрабатывают Google Play или App Store. Данные карты или банка мы не получаем. Мы получаем запись о покупке и проверяем её у магазина (Google Play Developer API, App Store Server API). Google Play Integrity может использоваться, чтобы убедиться, что запрос пришёл из подлинного приложения.</p>
 
       <p>Внутренние версии TestFlight и версии для проверки магазинов могут использовать отдельный тестовый реестр. Тестовые покупки не занимают настоящие номера пассажиров. Удаление в этом реестре может завершать оператор, а не почасовая проверка основного сервера; если вы тестируете приложение, статус можно уточнить в поддержке.</p>
 <h2>4. Зачем</h2>
-      <p>Выдать купленный билет, восстановить его на новом устройстве и обработать возврат (договор); предотвратить мошенничество и злоупотребления (законный интерес); хранить финансовые записи, где этого требует закон (юридическая обязанность).</p>
+      <p>Выдать купленный билет, восстановить его на новом устройстве и обработать возврат (договор); предоставлять добровольную карту участников с вашего согласия; предотвратить мошенничество и злоупотребления (законный интерес); хранить финансовые записи, где этого требует закон (юридическая обязанность).</p>
 
-      <h2>5. Кому передаём</h2>
+      <h2>5. Кому передаём</h2><p>Если вы явно подтверждаете публикацию области покупки, допущенные участники могут увидеть эту крупную область и число билетов. В ответ карты не включаются подпись билета и идентификатор аккаунта. Публикация для участников описывается отдельно от передачи обслуживающим провайдерам ниже.</p>
       <p>Только Hetzner (хостинг), Backblaze (копии шифруются до загрузки; ключ расшифрования хранилищу не передаётся), Google и Apple (вход, проверка оплаты, проверка подлинности). В Google Cloud также хранится зашифрованный список случайных ID удалённых аккаунтов, чтобы восстановленная копия не вернула их. Мы не передаём данные рекламодателям или брокерам данных и не добавляем сервис аналитики поведения в приложении. Сам Google-вход включает техническую обработку со стороны его поставщика, описанную ниже. Если вы делитесь изображением билета, приложение-получателя выбираете вы; мы его не получаем.</p>
 
       <h2>6. Как долго храним данные</h2><ul>
@@ -187,7 +200,7 @@
       <h2>11. Почта поддержки</h2>
       <p>Если вы пишете нам, мы получаем ваш адрес и сообщение. Ящик размещён в Gmail; Google обрабатывает переписку по своей <a href="https://policies.google.com/privacy">политике конфиденциальности</a>. Переписку храним, пока это нужно для решения вопроса; удалить её можно по просьбе. Не присылайте пароли и закрытые финансовые, медицинские или удостоверяющие личность документы.</p>
 
-      <h2>12. Сторонние материалы</h2>
+      <h2>12. Сторонние материалы</h2><p>Administrative boundaries: <a href="https://www.naturalearthdata.com/about/terms-of-use/">Natural Earth, public domain</a>. IP-country data: <a href="https://db-ip.com">DB-IP</a> Country Lite December 2026, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>; converted into a local country-only lookup index.</p>
       <p>Текстура Земли: NASA Earth Observatory, <a href="https://science.nasa.gov/earth/earth-observatory/blue-marble-next-generation/base-topography-bathymetry/">Blue Marble: Next Generation</a>, автор Reto Stöckli, NASA Goddard Space Flight Center; уменьшена и сжата для приложения. Связь с NASA или одобрение NASA не подразумеваются.</p>
 
       <h2>13. Изменения</h2>
